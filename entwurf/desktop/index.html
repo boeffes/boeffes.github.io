@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoeffesOS · Entwurf Desktop</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1F3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--glass:rgba(22,24,38,.62);--edge:rgba(255,255,255,.12);--ink:#F1F0F7;--ink2:#A9A7BD}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);background:#0E1022;user-select:none}
+.wall{position:fixed;inset:0;background:
+ radial-gradient(60% 70% at 18% 20%,#5B3BD6 0%,transparent 60%),
+ radial-gradient(50% 60% at 85% 25%,#FF5B23 0%,transparent 55%),
+ radial-gradient(70% 70% at 70% 95%,#1FB5A8 0%,transparent 60%),
+ radial-gradient(50% 50% at 10% 90%,#F5C518 0%,transparent 55%),#14162B;filter:saturate(1.1)}
+.wall::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 90%)}
+.wm{position:fixed;right:40px;bottom:96px;font-weight:700;font-size:clamp(60px,12vw,180px);letter-spacing:-.06em;line-height:.8;color:rgba(255,255,255,.08);text-align:right;pointer-events:none}
+.menubar{position:fixed;top:0;left:0;right:0;height:30px;display:flex;align-items:center;gap:20px;padding:0 14px;background:rgba(10,11,22,.45);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);font-size:13px;z-index:9000;border-bottom:1px solid var(--edge)}
+.menubar b{font-weight:700}.menubar .sp{flex:1}.menubar a{color:var(--ink);text-decoration:none;opacity:.8}
+.logo{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,#7FB4FF,#4F7DF0);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.desk{position:fixed;top:44px;left:18px;bottom:96px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px 10px}
+.ico{width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:10px;cursor:default;border:1px solid transparent}
+.ico .tile{width:58px;height:58px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff 15%),color-mix(in srgb,var(--c) 70%,#000 30%));color:#141311;box-shadow:0 8px 18px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45)}
+.ico .tile svg{width:46px;height:auto}
+.ico span{font-size:12px;text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.8);padding:1px 5px;border-radius:4px}
+.ico.sel{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18)}.ico.sel span{background:#4F7DF0}
+.folder .tile{background:linear-gradient(160deg,#8FC2FF,#4F7DF0);color:#fff}
+.win{position:fixed;display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);min-width:320px;min-height:220px;animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.win.min{display:none}.win.max{left:0!important;top:30px!important;width:100vw!important;height:calc(100vh - 30px - 84px)!important;border-radius:0}
+.win.inactive .tb{opacity:.7}
+.tb{height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;cursor:grab;border-bottom:1px solid var(--edge);flex:none}
+.tb:active{cursor:grabbing}
+.lights{display:flex;gap:7px}.lights i{width:12px;height:12px;border-radius:50%;cursor:pointer;display:block}
+.lights .x{background:#FF5F57}.lights .m{background:#FEBC2E}.lights .z{background:#28C840}
+.tb .t{flex:1;text-align:center;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:52px}
+.tb .t i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:7px}
+.wbody{flex:1;position:relative;background:#000}
+.wbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wbody .shield{position:absolute;inset:0;display:none}.dragging .shield{display:block}
+.rs{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;z-index:2}
+.fview{background:rgba(255,255,255,.03);padding:18px;display:grid;grid-template-columns:repeat(auto-fill,96px);gap:8px;align-content:start;overflow:auto}
+.about{padding:22px 24px;background:transparent;font-size:14px;line-height:1.55;color:var(--ink2);overflow:auto}
+.about h3{color:var(--ink);font-size:26px;margin:0 0 6px;letter-spacing:-.03em}
+.about code{font-family:var(--mono);color:var(--ink)}
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;background:rgba(20,22,40,.45);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--edge);border-radius:20px;z-index:9000;align-items:flex-end;max-width:calc(100vw - 20px);overflow-x:auto}
+.dk{position:relative;width:50px;height:50px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.3,1.3);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff 15%),color-mix(in srgb,var(--c) 70%,#000 30%));color:#141311}
+.dk svg{width:40px;height:auto}.dk:hover{transform:translateY(-10px) scale(1.18)}
+.dk.run::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff}
+.dk .tip{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);background:rgba(20,22,40,.9);padding:4px 9px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;color:var(--ink)}
+.dk:hover .tip{opacity:1}
+.sepd{width:1px;align-self:stretch;background:var(--edge);margin:4px 2px}
+.toast{position:fixed;top:44px;right:16px;width:300px;padding:14px 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--edge);font-size:13px;z-index:9001;color:var(--ink2);animation:slide .5s .8s both cubic-bezier(.2,.9,.3,1.1)}
+.toast b{color:var(--ink);display:block;margin-bottom:3px}
+@keyframes slide{from{transform:translateX(340px)}}
+@media(max-width:700px){.desk{flex-direction:row;flex-wrap:wrap;right:10px;bottom:100px;overflow:auto;align-content:flex-start}.ico{width:80px}.win{left:0!important;top:30px!important;width:100vw!important;height:calc(100vh - 114px)!important;border-radius:0}.toast{display:none}}
+</style>
+</head>
+<body>
+<div class="wall"></div>
+<div class="wm">Boeffes<br>OS</div>
+<div class="menubar"><span class="logo">B</span><b>BoeffesOS</b><span>Ablage</span><span>Fenster</span><span id="mAbout" style="cursor:pointer">Über</span><span class="sp"></span><a href="/">Aktuelle Startseite</a><span>● lokal</span><span id="clock"></span></div>
+<div class="desk" id="desk"></div>
+<div class="dock" id="dock"></div>
+<div class="toast" id="toast"><b>Willkommen auf BoeffesOS</b>Doppelklick auf ein Symbol startet das Tool in einem Fenster. Mehrere Fenster gleichzeitig, verschiebbar und skalierbar.</div>
+<script src="../tools-data.js"></script>
+<script>
+(function(){
+"use strict";
+const {CATEGORIES,TOOLS}=window.BF;
+const $=s=>document.querySelector(s);
+const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
+const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+const touch=matchMedia('(pointer:coarse)').matches;
+let z=100,cascade=0;const wins={};
+setTimeout(()=>$('#toast')&&$('#toast').remove(),9000);
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleString('de-CH',{weekday:'short',hour:'2-digit',minute:'2-digit'});},1000);
+
+function icon(t,isFolder){
+  const d=document.createElement('div');d.className='ico'+(isFolder?' folder':'');
+  d.style.setProperty('--c',isFolder?'#4F7DF0':t.accent);
+  d.innerHTML=isFolder?`<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor" style="width:34px"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><span>${t.name}</span>`
+    :`<div class="tile">${t.face}</div><span>${cap(t.name)}</span>`;
+  d.addEventListener('pointerdown',e=>{e.stopPropagation();document.querySelectorAll('.ico.sel').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');});
+  const go=()=>isFolder?openFolder(t):launch(t);
+  d.addEventListener(touch?'click':'dblclick',go);
+  return d;
+}
+CATEGORIES.forEach(c=>$('#desk').appendChild(icon(c,true)));
+{
+  const ab=document.createElement('div');ab.className='ico';
+  ab.innerHTML='<div class="tile" style="background:linear-gradient(160deg,#fff,#D9D6CC);color:#333"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:30px"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 14h7M9 17h5"/></svg></div><span>Lies mich.txt</span>';
+  ab.addEventListener('pointerdown',e=>{e.stopPropagation();document.querySelectorAll('.ico.sel').forEach(x=>x.classList.remove('sel'));ab.classList.add('sel');});
+  ab.addEventListener(touch?'click':'dblclick',about);
+  $('#desk').appendChild(ab);
+}
+document.addEventListener('pointerdown',()=>document.querySelectorAll('.ico.sel').forEach(x=>x.classList.remove('sel')));
+$('#mAbout').addEventListener('click',about);
+
+/* dock: alle Tools als Favoriten */
+CATEGORIES.forEach((c,i)=>{
+  if(i)$('#dock').insertAdjacentHTML('beforeend','<div class="sepd"></div>');
+  TOOLS.filter(t=>t.cat===c.id).forEach(t=>{
+    const d=document.createElement('div');d.className='dk';d.id='dk-'+t.id;d.style.setProperty('--c',t.accent);
+    d.innerHTML=t.face+`<span class="tip">${cap(t.name)}</span>`;
+    d.addEventListener('click',()=>launch(t));$('#dock').appendChild(d);
+  });
+});
+
+function makeWin(id,title,color,w,h){
+  const W=innerWidth,H=innerHeight;w=Math.min(w,W-(W>700?150:20));h=Math.min(h,H-150);
+  const el=document.createElement('div');el.className='win';el.style.setProperty('--c',color);
+  const off=(cascade++%8)*28;
+  el.style.left=Math.max(W>700?130:10,(W-w)/2+60+off)+'px';el.style.top=Math.max(40,(H-h)/2-40+off/2)+'px';el.style.width=w+'px';el.style.height=h+'px';
+  el.innerHTML=`<div class="tb"><div class="lights"><i class="x" title="Schliessen"></i><i class="m" title="Ablegen"></i><i class="z" title="Vollbild"></i></div><div class="t"><i></i>${title}</div></div><div class="wbody"><div class="shield"></div></div><div class="rs"></div>`;
+  document.body.appendChild(el);
+  const focus=()=>{el.style.zIndex=++z;document.querySelectorAll('.win').forEach(x=>x.classList.toggle('inactive',x!==el));};
+  el.addEventListener('pointerdown',focus,true);focus();
+  const tb=el.querySelector('.tb');
+  tb.addEventListener('pointerdown',e=>{if(e.target.closest('.lights')||el.classList.contains('max'))return;
+    const sx=e.clientX-el.offsetLeft,sy=e.clientY-el.offsetTop;document.body.classList.add('dragging');tb.setPointerCapture(e.pointerId);
+    const mv=ev=>{el.style.left=(ev.clientX-sx)+'px';el.style.top=Math.max(30,ev.clientY-sy)+'px';};
+    const up=()=>{document.body.classList.remove('dragging');tb.removeEventListener('pointermove',mv);tb.removeEventListener('pointerup',up);};
+    tb.addEventListener('pointermove',mv);tb.addEventListener('pointerup',up);});
+  tb.addEventListener('dblclick',e=>{if(!e.target.closest('.lights'))el.classList.toggle('max');});
+  const rs=el.querySelector('.rs');
+  rs.addEventListener('pointerdown',e=>{e.stopPropagation();const sw=el.offsetWidth,sh=el.offsetHeight,sx=e.clientX,sy=e.clientY;document.body.classList.add('dragging');rs.setPointerCapture(e.pointerId);
+    const mv=ev=>{el.style.width=Math.max(320,sw+ev.clientX-sx)+'px';el.style.height=Math.max(220,sh+ev.clientY-sy)+'px';};
+    const up=()=>{document.body.classList.remove('dragging');rs.removeEventListener('pointermove',mv);rs.removeEventListener('pointerup',up);};
+    rs.addEventListener('pointermove',mv);rs.addEventListener('pointerup',up);});
+  el.querySelector('.x').addEventListener('click',()=>{el.remove();delete wins[id];const dk=document.getElementById('dk-'+id);if(dk)dk.classList.remove('run');});
+  el.querySelector('.m').addEventListener('click',()=>el.classList.add('min'));
+  el.querySelector('.z').addEventListener('click',()=>el.classList.toggle('max'));
+  el.focusWin=focus;wins[id]=el;return el;
+}
+function launch(t){
+  if(t.external){window.open(t.file,'_blank','noopener');return;}
+  if(wins[t.id]){wins[t.id].classList.remove('min');wins[t.id].focusWin();return;}
+  const el=makeWin(t.id,cap(t.name)+' · '+t.kicker,t.accent,1100,720);
+  const f=document.createElement('iframe');f.src=url(t);f.allow='fullscreen; clipboard-write; clipboard-read';f.setAttribute('allowfullscreen','');
+  el.querySelector('.wbody').appendChild(f);
+  const dk=document.getElementById('dk-'+t.id);if(dk)dk.classList.add('run');
+}
+function openFolder(c){
+  const id='f-'+c.id;if(wins[id]){wins[id].classList.remove('min');wins[id].focusWin();return;}
+  const el=makeWin(id,c.name+' · '+c.hint,'#4F7DF0',560,380);
+  const b=el.querySelector('.wbody');b.classList.add('fview');b.innerHTML='';
+  TOOLS.filter(t=>t.cat===c.id).forEach(t=>b.appendChild(icon(t,false)));
+}
+function about(){
+  if(wins.about){wins.about.classList.remove('min');wins.about.focusWin();return;}
+  const el=makeWin('about','Lies mich.txt','#ffffff',460,360);
+  const b=el.querySelector('.wbody');b.classList.add('about');
+  b.innerHTML=`<h3>BoeffesOS</h3><p>${TOOLS.length} kleine Programme, die komplett in deinem Browser laufen. Kein Server, kein Account, kein Upload.</p><p>Ordner auf dem Schreibtisch öffnen die Kategorien, das Dock unten startet jedes Tool direkt. Fenster lassen sich verschieben, skalieren und per Doppelklick auf die Titelleiste maximieren.</p><p><code>boeffes.ch</code> · Instagram, X und Steam unter <code>boeffes</code></p>`;
+}
+})();
+</script>
+</body>
+</html>

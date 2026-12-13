@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boeffes Toolbox · Entwurf Index</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EFEBE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EFEBE2;--ink:#141311;--ink2:#5E5A52;--rule:#141311;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ac:#FF5B23}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:40}
+.wrap{max-width:1400px;margin:0 auto;padding:0 40px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.mast .c{text-align:center}.mast .r{text-align:right}
+.mast a{color:inherit}
+h1{font-family:var(--sans);font-weight:900;font-size:clamp(72px,17vw,250px);letter-spacing:-.06em;line-height:.8;margin:40px 0 0;text-transform:uppercase}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.03em}
+.lede{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding:34px 0 60px;border-bottom:1px solid var(--rule)}
+.lede p{margin:0;font-family:var(--serif);font-size:30px;line-height:1.12;max-width:22ch}
+.lede div{font-size:14px;line-height:1.55;color:var(--ink2)}
+.lede b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:8px}
+.sec{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--rule)}
+.sec-h{padding:26px 0;position:sticky;top:0;align-self:start}
+.sec-h .n{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.sec-h h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:46px;margin:6px 0 4px;line-height:1}
+.sec-h .h{font-size:13px;color:var(--ink2)}
+.items{border-left:1px solid var(--rule)}
+.it{display:grid;grid-template-columns:70px 1fr 220px 40px;align-items:center;gap:20px;padding:0 0 0 24px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);position:relative;overflow:hidden;cursor:pointer;min-height:104px}
+.it:last-child{border-bottom:0}
+.it::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
+.it:hover::before,.it:focus-visible::before{transform:scaleY(1)}
+.it>*{position:relative;z-index:1}
+.it .no{font-family:var(--mono);font-size:12px}
+.it .nm{font-weight:900;font-size:clamp(34px,5.4vw,78px);letter-spacing:-.05em;line-height:.9;text-transform:uppercase;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.it:hover .nm{transform:translateX(14px)}
+.it .nm small{font-family:var(--serif);font-weight:400;font-style:italic;font-size:.42em;letter-spacing:0;text-transform:none;margin-left:12px;vertical-align:middle;opacity:0;transition:opacity .3s}
+.it:hover .nm small{opacity:1}
+.it .ds{font-size:13px;line-height:1.45;color:var(--ink2)}
+.it:hover .ds{color:var(--ink)}
+.it .ar{font-size:26px;transition:transform .35s}.it:hover .ar{transform:rotate(-45deg)}
+.cursor{position:fixed;left:0;top:0;width:260px;height:190px;pointer-events:none;z-index:30;border:1px solid var(--ink);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.cursor.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+.cursor svg{width:80%;height:auto}
+.cursor .tag{position:absolute;left:-1px;bottom:-1px;transform:translateY(100%);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:40px 0 60px;font-size:13px;color:var(--ink2)}
+.foot b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:8px}
+.foot a{color:var(--ink)}
+.stage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--paper);transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.stage.on{transform:none}
+.sbar{display:flex;align-items:center;gap:18px;padding:0 24px;height:58px;border-bottom:1px solid var(--rule);background:var(--sc,var(--paper))}
+.sbar .t{font-weight:900;font-size:22px;letter-spacing:-.03em;text-transform:uppercase}
+.sbar .k{font-family:var(--serif);font-style:italic;font-size:20px}
+.sbar .sp{flex:1}
+.sbar button,.sbar a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:9px 12px;cursor:pointer;text-decoration:none}
+.stage iframe{flex:1;border:0;width:100%;background:#000}
+@media(max-width:900px){.wrap{padding:0 18px}.lede{grid-template-columns:1fr}.sec{grid-template-columns:1fr}.sec-h{position:static}.items{border-left:0;border-top:1px solid var(--rule)}.it{grid-template-columns:40px 1fr 30px;padding:14px 0;min-height:0}.it .ds{display:none}.cursor{display:none}.foot{grid-template-columns:1fr}.mast .c{display:none}.mast{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast"><span>Boeffes Toolbox</span><span class="c">Ausgabe Nr. <span id="cnt"></span> · Entwurf Index</span><span class="r"><a href="/">Aktuelle Startseite ↗</a></span></div>
+  <h1>Werk<em>zeug</em><br>Index</h1>
+  <div class="lede">
+    <p>Eine kleine Sammlung von Werkzeugen, die nur in deinem Browser leben.</p>
+    <div><b>Lokal</b>Kein Server, kein Account, kein Upload. Dateien bleiben auf deinem Rechner.</div>
+    <div><b>Bedienung</b>Fahre über einen Eintrag für die Vorschau, klicke zum Öffnen. Mit Esc kommst du zurück.</div>
+  </div>
+  <main id="cats"></main>
+  <footer class="foot">
+    <div><b>Läuft überall</b>Chrome, Firefox, Safari oder Edge. Keine Installation nötig.</div>
+    <div><b>Im Netz</b><a href="https://www.instagram.com/boeffes/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/boeffes" target="_blank" rel="noopener">X</a> · <a href="https://steamcommunity.com/id/boeffes/" target="_blank" rel="noopener">Steam</a> · <a href="https://www.linkedin.com/in/jan-buff-8677a231a" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div><b>Kolophon</b>Gesetzt in Inter Tight und Instrument Serif. Handgemacht von Boeffes.</div>
+  </footer>
+</div>
+<div class="cursor" id="cur"><span class="tag" id="curTag"></span></div>
+<div class="stage" id="stage"><div class="sbar" id="sbar"><span class="t" id="sT"></span><span class="k" id="sK"></span><span class="sp"></span><a id="sOpen" target="_blank" rel="noopener">Neuer Tab ↗</a><button id="back">Schliessen ✕</button></div><iframe id="frame" allow="fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></div>
+<script src="../tools-data.js"></script>
+<script>
+(function(){
+"use strict";
+const {CATEGORIES,TOOLS}=window.BF;
+const $=s=>document.querySelector(s);
+const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
+const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+$('#cnt').textContent=String(TOOLS.length).padStart(2,'0');
+let n=0;
+CATEGORIES.forEach((c,ci)=>{
+  const m=TOOLS.filter(t=>t.cat===c.id);if(!m.length)return;
+  const s=document.createElement('section');s.className='sec';
+  s.innerHTML=`<div class="sec-h"><div class="n">§ ${String(ci+1).padStart(2,'0')}</div><h2>${c.name}</h2><div class="h">${c.hint}</div></div><div class="items"></div>`;
+  const box=s.querySelector('.items');
+  m.forEach(t=>{n++;
+    const a=document.createElement('a');a.className='it';a.href=url(t);a.style.setProperty('--c',t.accent);
+    a.innerHTML=`<span class="no">${String(n).padStart(2,'0')}</span><span class="nm">${cap(t.name)}<small>${t.kicker}</small></span><span class="ds">${t.desc}</span><span class="ar">→</span>`;
+    a.addEventListener('mouseenter',()=>{const cur=$('#cur');cur.innerHTML=t.face+`<span class="tag">${t.kicker} · ${t.chips.map(x=>x.t).slice(0,2).join(' / ')}</span>`;cur.classList.add('on');});
+    a.addEventListener('mouseleave',()=>$('#cur').classList.remove('on'));
+    if(!t.external)a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.button===1)return;e.preventDefault();open(t);});
+    box.appendChild(a);
+  });
+  $('#cats').appendChild(s);
+});
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{mx=e.clientX+190;my=e.clientY-60;});
+(function loop(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;$('#cur').style.left=cx+'px';$('#cur').style.top=cy+'px';requestAnimationFrame(loop);})();
+function open(t){$('#cur').classList.remove('on');$('#sT').textContent=cap(t.name);$('#sK').textContent=t.kicker;$('#sbar').style.setProperty('--sc',t.accent);$('#sOpen').href=url(t);$('#frame').src=url(t);$('#stage').classList.add('on');document.body.style.overflow='hidden';}
+function close(){$('#stage').classList.remove('on');document.body.style.overflow='';setTimeout(()=>{$('#frame').src='about:blank';},600);}
+$('#back').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#stage').classList.contains('on'))close();});
+})();
+</script>
+</body>
+</html>

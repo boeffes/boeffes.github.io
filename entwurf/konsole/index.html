@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boeffes Toolbox · Entwurf Konsole</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090A;--panel:#0C1012;--line:#1C2427;--ink:#D7E2DC;--ink2:#8A9893;--ink3:#55615D;--ac:#7CFFB2;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.55;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);z-index:50}
+.glow{position:fixed;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,var(--ac) 0%,transparent 60%);opacity:.07;filter:blur(40px);top:-300px;right:-300px;pointer-events:none;transition:background .4s}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100%;max-width:1280px;margin:0 auto;padding:24px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--ink3);font-size:12px;letter-spacing:.04em}
+.top b{color:var(--ink);font-weight:700}.top .on{color:#7CFFB2}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;min-height:0;padding:22px 0}
+.term{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2A3236}.bar span{margin-left:10px;color:var(--ink3);font-size:12px}
+.boot{padding:14px 18px 0;color:var(--ink3);font-size:12px;white-space:pre;min-height:0}
+.boot .ok{color:#7CFFB2}
+.prompt{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:18px}
+.prompt .ps{color:var(--ac);white-space:nowrap;transition:color .3s}
+.prompt input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--ac)}
+.prompt kbd{font:inherit;font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.list{flex:1;overflow:auto;padding:8px 0;scrollbar-width:thin;scrollbar-color:#253033 transparent}
+.grp{padding:12px 18px 4px;color:var(--ink3);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:22px 150px 110px 1fr;gap:10px;align-items:center;padding:7px 18px;cursor:pointer;color:var(--ink2);border-left:2px solid transparent}
+.row .car{color:transparent}.row .nm{color:var(--ink);font-weight:700;letter-spacing:.02em}
+.row .kk{color:var(--ink3);font-size:12px}.row .ds{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--ink3)}
+.row.sel{background:color-mix(in srgb,var(--rc) 10%,transparent);border-left-color:var(--rc)}
+.row.sel .car,.row.sel .nm{color:var(--rc)}.row.sel .ds{color:var(--ink2)}
+.row mark{background:none;color:var(--rc);text-decoration:underline}
+.empty{padding:20px 18px;color:var(--ink3)}
+.preview{border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+.pv-face{flex:1;display:flex;align-items:center;justify-content:center;color:var(--ac);min-height:180px;position:relative;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 65%);transition:color .3s}
+.pv-face svg{width:min(78%,420px);height:auto;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--ac) 45%,transparent))}
+.pv-face .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.35;mask-image:radial-gradient(circle,#000 30%,transparent 75%)}
+.pv-info{padding:20px 22px 22px;border-top:1px solid var(--line)}
+.pv-k{color:var(--ac);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.pv-n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:4px 0 8px;line-height:1}
+.pv-d{color:var(--ink2);margin:0 0 14px;max-width:48ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:3px 7px;color:var(--ink2)}.chip.f{border-color:var(--ac);color:var(--ac)}
+.run{display:inline-flex;gap:10px;align-items:center;background:var(--ac);color:#06110B;border:0;border-radius:6px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.run:hover{filter:brightness(1.1)}
+.foot{display:flex;gap:22px;flex-wrap:wrap;color:var(--ink3);font-size:12px}
+.foot kbd{font:inherit;color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-right:6px}
+.foot a{color:var(--ink3)}.foot .sp{flex:1}
+.stage{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}.stage.on{display:flex}
+.sbar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.sbar button,.sbar a{background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer;text-decoration:none}
+.sbar .p{color:var(--sc)}.sbar .sp{flex:1}
+.stage iframe{flex:1;border:0;width:100%;background:#000}
+@media(max-width:860px){body{overflow:auto}.app{height:auto;padding:18px}.main{grid-template-columns:1fr}.term{height:70vh}.row{grid-template-columns:18px 1fr 90px}.row .ds{display:none}.preview{display:none}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<div class="app">
+  <div class="top"><span><b>boeffes</b>@toolbox ~ entwurf konsole</span><span><span class="on">●</span> lokal · kein upload · <span id="clock"></span></span></div>
+  <div class="main">
+    <section class="term">
+      <div class="bar"><i></i><i></i><i></i><span>zsh · toolbox</span></div>
+      <div class="boot" id="boot"></div>
+      <label class="prompt"><span class="ps" id="ps">boeffes:~$</span><input id="q" autocomplete="off" spellcheck="false" placeholder="tool suchen oder Pfeiltasten benutzen"><kbd>/</kbd></label>
+      <div class="list" id="list" role="listbox"></div>
+    </section>
+    <aside class="preview" id="pv">
+      <div class="pv-face" id="pvFace"><div class="grid"></div></div>
+      <div class="pv-info">
+        <div class="pv-k" id="pvK"></div>
+        <div class="pv-n" id="pvN"></div>
+        <p class="pv-d" id="pvD"></p>
+        <div class="chips" id="pvC"></div>
+        <a class="run" id="pvRun" href="#">▶ ausführen <span style="opacity:.6">↵</span></a>
+      </div>
+    </aside>
+  </div>
+  <div class="foot"><span><kbd>↑↓</kbd>wählen</span><span><kbd>↵</kbd>öffnen</span><span><kbd>/</kbd>suchen</span><span><kbd>esc</kbd>zurück</span><span class="sp"></span><a href="/">zur aktuellen Startseite</a></div>
+</div>
+<div class="stage" id="stage"><div class="sbar"><button id="back">← esc</button><span class="p" id="sP"></span><span class="sp"></span><a id="sOpen" target="_blank" rel="noopener">neuer tab ↗</a></div><iframe id="frame" allow="fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></div>
+<script src="../tools-data.js"></script>
+<script>
+(function(){
+"use strict";
+const {CATEGORIES,TOOLS}=window.BF;
+const $=s=>document.querySelector(s);
+const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
+const order=[];CATEGORIES.forEach(c=>TOOLS.filter(t=>t.cat===c.id).forEach(t=>order.push(t)));
+let shown=order.slice(),sel=0;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function hl(s,q){if(!q)return esc(s);const i=s.toLowerCase().indexOf(q);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length));}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  shown=order.filter(t=>!q||(t.name+' '+t.kicker+' '+t.desc+' '+t.chips.map(c=>c.t).join(' ')).toLowerCase().includes(q));
+  sel=Math.min(sel,Math.max(0,shown.length-1));
+  let h='';
+  CATEGORIES.forEach(c=>{const m=shown.filter(t=>t.cat===c.id);if(!m.length)return;
+    h+=`<div class="grp"># ${c.name.toLowerCase()} <span style="opacity:.6">(${m.length})</span></div>`;
+    m.forEach(t=>{const i=shown.indexOf(t);
+      h+=`<div class="row${i===sel?' sel':''}" data-i="${i}" style="--rc:${t.accent}" role="option"><span class="car">▸</span><span class="nm">${hl(t.name.toLowerCase(),q)}</span><span class="kk">${esc(t.kicker.toLowerCase())}</span><span class="ds">${esc(t.desc)}</span></div>`;});
+  });
+  $('#list').innerHTML=h||`<div class="empty">zsh: command not found: ${esc(q)}</div>`;
+  preview();
+}
+function preview(){
+  const t=shown[sel];if(!t)return;
+  document.documentElement.style.setProperty('--ac',t.accent);
+  $('#pvFace').innerHTML='<div class="grid"></div>'+t.face;
+  $('#pvK').textContent=t.kicker+' · '+(CATEGORIES.find(c=>c.id===t.cat)||{}).name;
+  $('#pvN').textContent=t.name;$('#pvD').textContent=t.desc;
+  $('#pvC').innerHTML=t.chips.map(c=>`<span class="chip${c.f?' f':''}">${esc(c.t)}</span>`).join('');
+  $('#pvRun').href=url(t);
+  const r=document.querySelector('.row.sel');if(r)r.scrollIntoView({block:'nearest'});
+}
+function setSel(i){sel=(i+shown.length)%shown.length;document.querySelectorAll('.row').forEach(r=>r.classList.toggle('sel',+r.dataset.i===sel));preview();}
+function open(t){if(!t)return;if(t.external){location.href=t.file;return;}
+  $('#frame').src=url(t);$('#sP').textContent='$ ./'+t.file;$('#sP').style.setProperty('--sc',t.accent);$('#sOpen').href=url(t);$('#stage').classList.add('on');}
+function close(){$('#stage').classList.remove('on');$('#frame').src='about:blank';$('#q').focus();}
+$('#q').addEventListener('input',()=>{sel=0;render();});
+$('#list').addEventListener('mousemove',e=>{const r=e.target.closest('.row');if(r&&+r.dataset.i!==sel)setSel(+r.dataset.i);});
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)open(shown[+r.dataset.i]);});
+$('#pvRun').addEventListener('click',e=>{e.preventDefault();open(shown[sel]);});
+$('#back').addEventListener('click',close);
+document.addEventListener('keydown',e=>{
+  if($('#stage').classList.contains('on')){if(e.key==='Escape')close();return;}
+  if(e.key==='ArrowDown'){e.preventDefault();setSel(sel+1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();setSel(sel-1);}
+  else if(e.key==='Enter'){open(shown[sel]);}
+  else if(e.key==='Escape'){$('#q').value='';render();}
+  else if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
+});
+/* boot */
+const lines=['booting toolbox v3 ...',`[<span class="ok"> ok </span>] ${TOOLS.length} module geladen`,`[<span class="ok"> ok </span>] netzwerk: nicht benötigt`,`[<span class="ok"> ok </span>] uploads: deaktiviert, alles bleibt lokal`];
+let li=0;(function step(){if(li<lines.length){$('#boot').innerHTML+=(li?'\n':'')+lines[li++];setTimeout(step,170);}else{$('#boot').innerHTML+='\n';}})();
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString('de-CH');},1000);
+render();$('#q').focus();
+})();
+</script>
+</body>
+</html>
