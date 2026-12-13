@@ -79,18 +79,18 @@ body.locked{overflow:hidden}
 </head>
 <body>
 <div class="shell">
-<div class="rail m"><div class="mark" style="font-weight:700">Boeffes / Toolbox</div><div class="status"><span class="live hide-s"><span class="dot" aria-hidden="true"></span>100% lokal — kein Upload</span><span id="railCount">— Module</span></div></div>
-<header class="hero"><h1>Boeffes<br>Toolbox</h1><div class="intro"><p>Kleine, schnelle Werkzeuge. Jedes ist eine eigene Seite und läuft komplett in deinem Browser.</p><div class="promise">Kein Server. Kein Account. Nichts verlässt deinen Rechner.</div></div><div class="count m" id="heroCount">— Module bereit</div></header>
+<div class="rail m"><div class="mark" style="font-weight:700">Boeffes / Toolbox</div><div class="status"><span class="live hide-s"><span class="dot" aria-hidden="true"></span>100% lokal, kein Upload</span><span id="railCount">Module</span></div></div>
+<header class="hero"><h1>Boeffes<br>Toolbox</h1><div class="intro"><p>Kleine, schnelle Werkzeuge. Jedes ist eine eigene Seite und läuft komplett in deinem Browser.</p><div class="promise">Kein Server. Kein Account. Nichts verlässt deinen Rechner.</div></div><div class="count m" id="heroCount">Module bereit</div></header>
 <nav class="catnav" id="catnav" aria-label="Kategorien"></nav>
 <main class="cats" id="cats" aria-label="Verfügbare Tools"></main>
 <footer class="foot">
       <div class="col">
         <h4>Läuft komplett lokal</h4>
-        <p>Kein Server, kein Account, kein Upload. Alle Tools laufen direkt im Browser — Dateien verlassen deinen Rechner nicht. Mit <b style="color:var(--ink-2);font-weight:600">Esc</b> kommst du jederzeit zurück.</p>
+        <p>Kein Server, kein Account, kein Upload. Alle Tools laufen direkt im Browser, Dateien verlassen deinen Rechner nicht. Mit <b style="color:var(--ink-2);font-weight:600">Esc</b> kommst du jederzeit zurück.</p>
       </div>
       <div class="col">
         <h4>Kompatibilität</h4>
-        <p>Funktioniert in jedem modernen Browser — Chrome, Firefox, Safari, Edge. Keine Installation, keine Abhängigkeiten. Seite bookmarken reicht.</p>
+        <p>Funktioniert in jedem modernen Browser wie Chrome, Firefox, Safari oder Edge. Keine Installation, keine Abhängigkeiten. Seite bookmarken reicht.</p>
       </div>
       <div class="col">
         <h4>Im Netz</h4>
@@ -171,7 +171,7 @@ body.locked{overflow:hidden}
       name:'BILDOMAT',
       kicker:'Editor',
       accent:'#F5C518',
-      desc:'Bildeditor mit Ebenen, Filtern, Auswahl-Werkzeugen und Export — direkt im Browser.',
+      desc:'Bildeditor mit Ebenen, Filtern, Auswahlwerkzeugen und Export direkt im Browser.',
       chips:[{t:'Ebenen'},{t:'Filter'},{t:'PNG / JPG'},{t:'Desktop',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M65 18 L98 34 L65 50 L32 34 Z"/>
@@ -187,7 +187,7 @@ body.locked{overflow:hidden}
       name:'FARBPALETTE',
       kicker:'Farben',
       accent:'#FF8FB1',
-      desc:'Farbe wählen oder generieren und in jedem Format ablesen — HEX, RGB, HSL, OKLCH und mehr.',
+      desc:'Farbe wählen oder generieren und in jedem Format ablesen, etwa HEX, RGB, HSL oder OKLCH.',
       chips:[{t:'19 Formate'},{t:'Harmonien'},{t:'Pipette'},{t:'kein Upload',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M65 18 C88 18 102 32 102 48 C102 58 94 60 88 60 C82 60 80 64 82 69 C84 74 80 78 73 78 C49 78 30 64 30 44 C30 28 46 18 65 18 Z"/>
@@ -204,7 +204,7 @@ body.locked{overflow:hidden}
       name:'AUFLÖSUNG',
       kicker:'Rechner',
       accent:'#A8D672',
-      desc:'Breite oder Höhe eingeben — die andere Seite folgt automatisch und hält das Seitenverhältnis.',
+      desc:'Breite oder Höhe eingeben, die andere Seite folgt automatisch und hält das Seitenverhältnis.',
       chips:[{t:'16:9'},{t:'4:3'},{t:'21:9'},{t:'kein Limit',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="30" y="24" width="70" height="42" rx="3"/>
@@ -224,7 +224,7 @@ body.locked{overflow:hidden}
       name:'PIXELSCHMIEDE',
       kicker:'Upscaler',
       accent:'#B79CFF',
-      desc:'Bilder vergrössern mit Lanczos-Resampling und Detailschärfung — scharf und komplett lokal im Browser.',
+      desc:'Bilder per Lanczos vergrössern und nachschärfen, komplett lokal im Browser.',
       chips:[{t:'2× / 3× / 4×'},{t:'Lanczos'},{t:'PNG / JPG / WEBP'},{t:'kein Upload',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="40" y="26" width="50" height="38" rx="4"/>
@@ -241,7 +241,7 @@ body.locked{overflow:hidden}
       name:'FORMATWERK',
       kicker:'Konverter',
       accent:'#5CC8D6',
-      desc:'Bilder zwischen allen gängigen Formaten umwandeln — von HEIC, TIFF und SVG zu WEBP, AVIF oder PNG, einzeln oder im Stapel.',
+      desc:'Bilder zwischen allen gängigen Formaten umwandeln, von HEIC, TIFF und SVG zu WEBP, AVIF oder PNG, einzeln oder im Stapel.',
       chips:[{t:'11 Formate'},{t:'HEIC / AVIF'},{t:'Stapel + ZIP'},{t:'kein Upload',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="18" y="29" width="38" height="32" rx="4"/>
@@ -260,7 +260,7 @@ body.locked{overflow:hidden}
       name:'SCHNITTPULT',
       kicker:'Schnitt',
       accent:'#F5C518',
-      desc:'Video trimmen, drehen, anpassen und exportieren — Bild für Bild im Browser, ganz ohne Upload.',
+      desc:'Video trimmen, drehen, anpassen und exportieren, Bild für Bild im Browser und ganz ohne Upload.',
       chips:[{t:'Trimmen'},{t:'Tempo'},{t:'Filter'},{t:'kein Upload',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <line x1="20" y1="22" x2="110" y2="22" opacity=".35" stroke-dasharray="2 5"/>
@@ -280,7 +280,7 @@ body.locked{overflow:hidden}
       name:'PNG → MP4',
       kicker:'Encoder',
       accent:'#FF5B23',
-      desc:'PNG-Frames in ein echtes MP4 rendern — Bild für Bild über den Hardware-Encoder des Browsers.',
+      desc:'Eine Bildfolge aus PNGs als echtes MP4 rendern, Bild für Bild über die Hardwarebeschleunigung des Browsers.',
       chips:[{t:'WebCodecs'},{t:'H.264'},{t:'bis 240 fps'},{t:'kein Upload',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="22" y="24" width="34" height="34" rx="4" opacity=".35"/>
@@ -325,7 +325,7 @@ body.locked{overflow:hidden}
       name:'MAEGLI',
       kicker:'Converter',
       accent:'#A8D672',
-      desc:'Audio- und Videodateien zwischen Formaten umwandeln — MP3, WAV, FLAC, MP4 und mehr, komplett lokal im Browser.',
+      desc:'Audio und Video zwischen Formaten wie MP3, WAV, FLAC oder MP4 umwandeln, komplett lokal im Browser.',
       chips:[{t:'Audio & Video'},{t:'MP3 / WAV / FLAC'},{t:'ffmpeg.wasm'},{t:'kein Upload',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="currentColor"><g transform="translate(3.13,-17.83) scale(0.04125)"><g transform="translate(0,3000) scale(0.1,-0.1)" fill-rule="evenodd"><path d="M0 15000 l0 -15000 15000 0 15000 0 0 15000 0 15000 -15000 0 -15000
 0 0 -15000z m9521 8957 c76 -47 58 -27 495 -547 219 -261 538 -646 754 -909
@@ -1377,8 +1377,8 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       name:'BOXENSTOPP',
       kicker:'Formel 1',
       accent:'#FF4A3D',
-      desc:'Ranglisten, Strecken, Rundenzeiten und Team-Vergleiche — Live-Daten von 1950 bis heute.',
-      chips:[{t:'Live-Daten'},{t:'1950–heute'},{t:'Vergleich'},{t:'kein Key',f:true}],
+      desc:'Ranglisten, Strecken, Rundenzeiten und Teamvergleiche mit Livedaten von 1950 bis heute.',
+      chips:[{t:'Livedaten'},{t:'seit 1950'},{t:'Vergleich'},{t:'kein Key',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M44 64 C26 66 18 48 32 38 C42 31 46 44 58 42 C68 40 62 26 76 24 C92 22 106 30 103 45 C101 57 86 54 80 59 C72 65 77 71 64 71 C53 71 60 62 44 64 Z"/>
         <line x1="35" y1="54" x2="45" y2="66" stroke-width="2.4"/>
@@ -1393,7 +1393,7 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       name:'MMA',
       kicker:'UFC / Oktagon',
       accent:'#FF5B23',
-      desc:'Gewichtsklassen, Champions und die Top-15 von UFC und Oktagon — mit Kämpferprofilen, umschaltbar zwischen beiden Ligen.',
+      desc:'Gewichtsklassen, Champions und die Top 15 von UFC und Oktagon mit Kämpferprofilen, umschaltbar zwischen beiden Ligen.',
       chips:[{t:'UFC live'},{t:'Oktagon'},{t:'Kämpferprofile'},{t:'kein Key',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M51.7 13 L78.3 13 L97 31 L97 57 L78.3 75 L51.7 75 L33 57 L33 31 Z"/>
@@ -1412,8 +1412,8 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       name:'REFLEKTOMAT',
       kicker:'Raytracer',
       accent:'#B79CFF',
-      desc:'Eine Metallkugel über einer prozeduralen Strasse, in Echtzeit per Path-Tracing gerendert — Material, Licht und Spiegelungen frei einstellbar.',
-      chips:[{t:'WebGL2'},{t:'Path-Tracing'},{t:'Echtzeit'},{t:'GPU-lokal',f:true}],
+      desc:'Eine Metallkugel über einer prozeduralen Strasse, in Echtzeit per Path Tracing gerendert. Material, Licht und Spiegelungen sind frei einstellbar.',
+      chips:[{t:'WebGL2'},{t:'Path Tracing'},{t:'Echtzeit'},{t:'lokal auf der GPU',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="58" x2="112" y2="58" opacity=".5"/>
         <circle cx="65" cy="40" r="16"/>
@@ -1429,10 +1429,10 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       cat:'spiel',
       file:'wirbelwerk.html',
       name:'WIRBELWERK',
-      kicker:'Fluid-Simulation',
+      kicker:'Fluidsimulation',
       accent:'#5CC8D6',
-      desc:'Farbige Tinte in Echtzeit durch ein Strömungsfeld wirbeln — Navier-Stokes auf der GPU, mit Wirbelstärke, Druck und Farbverhalten frei justierbar.',
-      chips:[{t:'WebGL2'},{t:'Navier-Stokes'},{t:'Interaktiv'},{t:'läuft lokal',f:true}],
+      desc:'Farbige Tinte in Echtzeit durch ein Strömungsfeld wirbeln, berechnet nach Navier und Stokes auf der GPU. Wirbelstärke, Druck und Farbverhalten sind frei justierbar.',
+      chips:[{t:'WebGL2'},{t:'Navier Stokes'},{t:'Interaktiv'},{t:'läuft lokal',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M92 44 C92 28 70 20 52 28 C34 36 32 56 48 64 C62 70 78 62 80 48 C81 38 72 33 64 37 C58 40 56 48 62 51"/>
         <path d="M22 34 C32 30 41 30 49 34" opacity=".4" stroke-dasharray="2.5 4"/>
@@ -1448,7 +1448,7 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       name:'EPIZENTRUM',
       kicker:'Nuklearsimulator',
       accent:'#F5C518',
-      desc:'Setzt einen Detonationspunkt auf die Weltkarte und schätzt Druckwelle, Hitze, Strahlung und Fallout aus echten Bevölkerungsdaten und Geländehöhen ab — mit animierter Ausbreitung.',
+      desc:'Setzt einen Detonationspunkt auf die Weltkarte und schätzt Druckwelle, Hitze, Strahlung und Fallout aus echten Bevölkerungsdaten und Geländehöhen ab und zeigt die Ausbreitung als Animation.',
       chips:[{t:'Wirkungsmodell'},{t:'Bevölkerung'},{t:'Fallout'},{t:'OpenStreetMap',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <line x1="14" y1="72" x2="116" y2="72" opacity=".5"/>
@@ -1466,7 +1466,7 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       name:'ELEMENTARIUM',
       kicker:'Sandkasten',
       accent:'#A8D672',
-      desc:'Sand, Wasser, Lava, Feuer, Säure und 20 weitere Elemente reagieren Korn für Korn miteinander — mit Weltgenerator, Explosionen und optionalem Shader-Glühen.',
+      desc:'Sand, Wasser, Lava, Feuer, Säure und 20 weitere Elemente reagieren Korn für Korn miteinander, mit Weltgenerator, Explosionen und optionalem Glüheffekt.',
       chips:[{t:'24 Elemente'},{t:'Falling Sand'},{t:'Weltgenerator'},{t:'Shader',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="52" cy="13" r="1.7" fill="currentColor" stroke="none" opacity=".45"/>
@@ -1483,11 +1483,11 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       id:'planeten',
       cat:'spiel',
       file:'planeten-simulator.html',
-      name:'PLANETEN-SIMULATOR',
+      name:'PLANETENSIMULATOR',
       kicker:'Weltraum',
       accent:'#FF5B23',
-      desc:'Planeten im Detail formen — Gravitation, Atmosphäre, Ringe, Ozeane, Stadtlichter — und das ganze Sonnensystem mit echter N-Body-Physik simulieren: von den heutigen Planetenpositionen bis zum Vagabundstern.',
-      chips:[{t:'N-Body-Physik'},{t:'NASA-Texturen'},{t:'Eigene Welten'},{t:'WebGL',f:true}],
+      desc:'Planeten mit Gravitation, Atmosphäre, Ringen, Ozeanen und Stadtlichtern im Detail formen und das ganze Sonnensystem mit echter Mehrkörperphysik simulieren, von den heutigen Planetenpositionen bis zum Vagabundstern.',
+      chips:[{t:'Mehrkörperphysik'},{t:'Texturen der NASA'},{t:'Eigene Welten'},{t:'WebGL',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <ellipse cx="65" cy="48" rx="47" ry="17" opacity=".32" stroke-dasharray="2.5 4"/>
         <circle cx="65" cy="42" r="14"/>
@@ -1505,8 +1505,8 @@ c108 114 292 334 357 428 30 42 101 154 159 247 117 189 164 257 269 391 257
       name:'KLAVIATUR',
       kicker:'Piano',
       accent:'#FF8FB1',
-      desc:'Klavier spielen und Lieder lernen mit fallenden Noten. Eigene MIDI- und MusicXML-Dateien importieren und mit der Computertastatur, der Maus oder per Touch üben.',
-      chips:[{t:'Lernmodus'},{t:'MIDI-Import'},{t:'5 Klänge'},{t:'Web Audio',f:true}],
+      desc:'Klavier spielen und Lieder lernen mit fallenden Noten. Eigene Lieder als MIDI oder MusicXML importieren und mit der Computertastatur, der Maus oder per Touch üben.',
+      chips:[{t:'Lernmodus'},{t:'MIDI Import'},{t:'5 Klänge'},{t:'Web Audio',f:true}],
       face:`<svg viewBox="0 0 130 88" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="20" y="46" width="90" height="30" rx="3"/>
         <line x1="32.9" y1="46" x2="32.9" y2="76" opacity=".55"/>
