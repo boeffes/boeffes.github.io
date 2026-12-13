@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boeffes Toolbox · Entwürfe</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111;--ink:#EFEBE4;--ink2:#BEB8AE;--ink3:#8F897F;--line:#EFEBE4;--brand:#FF5B23}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 36px 60px}
+.rail{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:18px;border-bottom:2px solid var(--line)}
+.rail a{color:var(--ink)}
+h1{font-size:clamp(48px,9vw,110px);font-weight:900;letter-spacing:-.045em;line-height:.86;text-transform:uppercase;margin:44px 0 14px}
+.lede{color:var(--ink2);font-size:18px;max-width:52ch;margin:0 0 40px}
+.list{border-top:2px solid var(--line)}
+.it{display:grid;grid-template-columns:60px minmax(0,1fr) 30px;gap:18px;align-items:center;padding:20px 4px;border-bottom:2px solid var(--line);text-decoration:none;color:var(--ink);transition:background .15s,padding .2s}
+.it:hover{background:var(--c);color:#111;padding-left:16px}
+.it .n{font-family:"JetBrains Mono",monospace;font-size:13px}
+.it h2{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.it p{margin:6px 0 0;font-size:15px;color:inherit;opacity:.75}
+.it .a{font-size:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rail"><span>Boeffes / Toolbox / Entwürfe</span><a href="/">Aktuelle Startseite</a></div>
+  <h1>Acht Ideen für die Startseite</h1>
+  <p class="lede">Jeder Entwurf nutzt dieselben Tools und öffnet sie direkt. Die aktuelle Startseite bleibt unverändert.</p>
+  <div class="list">
+    <a class="it" href="konsole/" style="--c:#7CFFB2"><span class="n">01</span><div><h2>Konsole</h2><p>Terminal mit Suchzeile, Bedienung per Tastatur, grosse leuchtende Vorschau.</p></div><span class="a">→</span></a>
+    <a class="it" href="index-liste/" style="--c:#F5C518"><span class="n">02</span><div><h2>Index</h2><p>Heller Zeitschriftenstil, riesige Namen, Vorschaukarte folgt der Maus.</p></div><span class="a">→</span></a>
+    <a class="it" href="desktop/" style="--c:#B79CFF"><span class="n">03</span><div><h2>Desktop</h2><p>BoeffesOS mit Ordnern, Dock und frei verschiebbaren Fenstern.</p></div><span class="a">→</span></a>
+    <a class="it" href="abflugtafel/" style="--c:#FFD23F"><span class="n">04</span><div><h2>Abflugtafel</h2><p>Fallblattanzeige wie am Bahnhof, Tools fahren ab, Laufschrift unten.</p></div><span class="a">→</span></a>
+    <a class="it" href="periodensystem/" style="--c:#CBBBFF"><span class="n">05</span><div><h2>Periodensystem</h2><p>Jedes Tool ist ein Element, inklusive kreisender Elektronen.</p></div><span class="a">→</span></a>
+    <a class="it" href="arcade/" style="--c:#FF3EA5"><span class="n">06</span><div><h2>Arcade</h2><p>Figurenauswahl wie im Kampfspiel, Pixelgrafik, Röhrenlook und Töne.</p></div><span class="a">→</span></a>
+    <a class="it" href="plattenkiste/" style="--c:#FF8FB1"><span class="n">07</span><div><h2>Plattenkiste</h2><p>Durch Plattenhüllen blättern, die Platte dreht sich, Auflegen startet das Tool.</p></div><span class="a">→</span></a>
+    <a class="it" href="ausstellung/" style="--c:#E7C58F"><span class="n">08</span><div><h2>Ausstellung</h2><p>Museumsrundgang mit seitlichem Scrollen, Räumen, Spots und Werkschildern.</p></div><span class="a">→</span></a>
+  </div>
+</div>
+</body>
+</html>

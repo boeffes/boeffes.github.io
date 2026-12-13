@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boeffes Toolbox · Entwurf Ausstellung</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C1A17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F3EEE6;--ink2:#B8B0A4;--ink3:#7F786E;--floor:#100F0D;--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--floor);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 28px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);pointer-events:none}
+.top a{pointer-events:auto}.top b{color:var(--ink);font-weight:700}
+#hall{position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform}
+.panel{flex:none;height:100%;position:relative;background:linear-gradient(var(--wall,#26231F) 0 81%,#0b0a09 81% 81.6%,var(--floor) 81.6% 100%)}
+.panel::after{content:"";position:absolute;left:0;right:0;top:81.6%;bottom:0;background:linear-gradient(rgba(255,255,255,.035),transparent 60%);pointer-events:none}
+.intro{width:100vw;display:flex;flex-direction:column;justify-content:center;padding:0 9vw 14vh}
+.intro .pre{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-bottom:22px}
+.intro h1{font-family:var(--serif);font-weight:500;font-size:clamp(64px,11vw,190px);line-height:.82;margin:0;letter-spacing:-.02em}
+.intro h1 i{color:#E7C58F}
+.intro p{max-width:46ch;color:var(--ink2);font-size:17px;line-height:1.6;margin:30px 0 0}
+.go{margin-top:34px;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.go i{display:block;width:70px;height:1px;background:var(--ink);position:relative;animation:nudge 1.6s ease-in-out infinite}
+.go i::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+@keyframes nudge{50%{transform:translateX(12px)}}
+.room{width:min(74vw,940px);display:flex;flex-direction:column;justify-content:center;padding:0 7vw 16vh;box-shadow:inset 1px 0 0 rgba(255,255,255,.05)}
+.room .no{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.room h2{font-family:var(--serif);font-weight:500;font-size:clamp(70px,10vw,170px);line-height:.85;margin:16px 0 18px;letter-spacing:-.02em}
+.room p{color:var(--ink2);font-size:15px;margin:0;max-width:36ch;line-height:1.6}
+.ex{width:clamp(380px,50vw,760px)}
+.lamp{position:absolute;left:50%;top:0;width:90px;height:10px;margin-left:-45px;background:#0d0c0b;border-radius:0 0 6px 6px;box-shadow:0 2px 0 rgba(255,255,255,.04)}
+.cone{position:absolute;left:50%;top:0;width:96%;height:100%;transform:translateX(-50%);background:linear-gradient(rgba(255,238,205,.30),rgba(255,238,205,.06) 70%,rgba(255,238,205,.10) 81%,transparent 92%);clip-path:polygon(45% 0,55% 0,100% 92%,0 92%);filter:blur(14px);opacity:var(--lit,.3);pointer-events:none}
+.bignum{position:absolute;left:4%;top:7%;font-family:var(--serif);font-style:italic;font-size:26vh;line-height:1;color:rgba(255,255,255,.035);pointer-events:none}
+.inner{position:absolute;left:0;right:0;top:0;height:81%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding-top:4vh}
+.work{width:min(76%,50vh);display:flex;flex-direction:column;align-items:flex-end;gap:20px}
+.frame{appearance:none;border:0;font:inherit;color:inherit;width:100%;padding:12px;background:#0E0D0B;cursor:pointer;box-shadow:0 34px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.05);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.frame:hover,.frame:focus-visible{transform:translateY(-6px);outline:none}
+.mat{background:#F1EDE5;padding:9%}
+.art{position:relative;aspect-ratio:5/4;background:var(--ac);color:#141311;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 8px 18px rgba(0,0,0,.12)}
+.art svg{width:82%;height:auto;will-change:transform}
+.lab{width:min(100%,290px);background:#EDE8DF;color:#1A1815;padding:14px 16px 15px;box-shadow:0 10px 20px -10px rgba(0,0,0,.7);font-size:12px;line-height:1.5}
+.lab .ln{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7A7368}
+.lab .lt{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.05;margin:2px 0 2px}
+.lab .lk{font-style:italic;font-family:var(--serif);font-size:15px;color:#4A453D;margin-bottom:7px}
+.lab p{margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lab .lm{font-size:11px;color:#6B655B}
+.lab button{margin-top:9px;appearance:none;border:0;background:none;padding:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1A1815;cursor:pointer;border-bottom:1px solid #1A1815}
+.outro{width:min(80vw,980px);display:flex;flex-direction:column;justify-content:center;padding:0 8vw 16vh}
+.outro h2{font-family:var(--serif);font-weight:500;font-size:clamp(60px,9vw,150px);line-height:.85;margin:0 0 26px}
+.outro .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:640px;color:var(--ink2);font-size:14px;line-height:1.6}
+.outro b{display:block;color:var(--ink);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.map{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;gap:6px;align-items:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.seg{position:relative;height:22px;min-width:38px;padding:0 10px;display:flex;align-items:center;border:1px solid rgba(255,255,255,.14);color:var(--ink2);cursor:pointer;overflow:hidden;background:rgba(0,0,0,.25);white-space:nowrap}
+.seg i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:rgba(231,197,143,.22)}
+.seg span{position:relative}
+.seg.on{color:var(--ink);border-color:rgba(231,197,143,.6)}
+.count{position:fixed;right:28px;bottom:22px;z-index:20;font-family:var(--serif);font-size:22px;color:var(--ink2)}
+.count b{color:var(--ink);font-weight:600}
+.stage{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}
+.stage.on{opacity:1;pointer-events:auto}
+.sbar{display:flex;align-items:center;gap:16px;padding:10px 18px;background:#14120F;border-bottom:1px solid #2a2722}
+.sbar .ln{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.sbar .lt{font-family:var(--serif);font-size:22px;font-weight:600}
+.sbar .sp{flex:1}
+.sbar a,.sbar button{font:inherit;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid rgba(255,255,255,.25);padding:9px 12px;cursor:pointer;text-decoration:none}
+.sbar button{background:var(--ink);color:#14120F;border-color:var(--ink)}
+.stage iframe{flex:1;width:100%;border:0;background:#000}
+@media(max-width:700px){.ex{width:100vw}.work{width:84%}.lab{width:100%}.room{width:100vw}.intro p{font-size:15px}.map{display:none}.count{right:16px;bottom:16px}.outro .cols{grid-template-columns:1fr}.sbar a{display:none}.top{padding:14px 16px}.top .hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){.go i{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><span><b>Boeffes Toolbox</b> · Ausstellung</span><span class="hide-s"><a href="../">Alle Entwürfe</a> &nbsp;·&nbsp; <a href="/">Aktuelle Startseite</a></span></div>
+<section id="hall"><div class="sticky"><div class="track" id="track"></div></div></section>
+<div class="map" id="map"></div>
+<div class="count" id="count"></div>
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Tool">
+  <div class="sbar"><div><div class="ln" id="sNo"></div><div class="lt" id="sName"></div></div><span class="sp"></span><a id="sOpen" target="_blank" rel="noopener">Neuer Tab ↗</a><button id="back" type="button">← Zurück zur Ausstellung</button></div>
+  <iframe id="frame" title="Tool" allow="fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe>
+</div>
+<script src="../tools-data.js"></script>
+<script>
+(function(){
+"use strict";
+const {CATEGORIES,TOOLS}=window.BF;
+const $=s=>document.querySelector(s);
+const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
+const nice=n=>(n.length<=3||n.includes('→'))?n:n.charAt(0)+n.slice(1).toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WALL=['#27241F','#1F2427','#28212A','#232720'];
+const groups=CATEGORIES.map(c=>({c,m:TOOLS.filter(t=>t.cat===c.id)})).filter(g=>g.m.length);
+const rest=TOOLS.filter(t=>!CATEGORIES.some(c=>c.id===t.cat));if(rest.length)groups.push({c:{id:'weitere',name:'Weitere',hint:''},m:rest});
+const total=groups.reduce((a,g)=>a+g.m.length,0);
+const track=$('#track');
+
+/* ---------- Räume und Exponate ---------- */
+track.insertAdjacentHTML('beforeend',`<div class="panel intro" style="--wall:#27241F"><div class="pre">Boeffes Toolbox · Dauerausstellung</div><h1>Werk<i>zeuge</i></h1><p>Eine Ausstellung in ${total} Exponaten und ${groups.length} Räumen. Jedes Werk läuft komplett in deinem Browser, nichts wird hochgeladen. Berühren ausdrücklich erlaubt.</p><div class="go">Scrollen<i></i></div></div>`);
+const exs=[],rooms=[];let n=0;
+groups.forEach((g,gi)=>{
+  const wall=WALL[gi%WALL.length];
+  const r=document.createElement('div');r.className='panel room';r.style.setProperty('--wall',wall);
+  r.innerHTML=`<div class="no">Raum ${String(gi+1).padStart(2,'0')}</div><h2>${esc(g.c.name)}</h2><p>${esc(g.c.hint||'')}${g.c.hint?'. ':''}${g.m.length} ${g.m.length===1?'Exponat':'Exponate'}.</p>`;
+  track.appendChild(r);rooms.push({el:r,name:g.c.name,first:n,count:g.m.length});
+  g.m.forEach(t=>{n++;const no=String(n).padStart(2,'0');
+    const e=document.createElement('div');e.className='panel ex';e.style.setProperty('--wall',wall);e.style.setProperty('--ac',t.accent);
+    e.innerHTML=`<div class="cone"></div><div class="lamp"></div><div class="bignum">${no}</div>
+      <div class="inner"><div class="work">
+        <button class="frame" type="button" aria-label="${esc(t.name)} öffnen"><div class="mat"><div class="art">${t.face}</div></div></button>
+        <div class="lab"><div class="ln">Exponat Nr. ${no} · Raum ${esc(g.c.name)}</div><div class="lt">${esc(nice(t.name))}</div><div class="lk">${esc(t.kicker)}</div><p>${esc(t.desc)}</p><div class="lm">Merkmale: ${t.chips.map(c=>esc(c.t)).join(', ')}</div><button type="button">Exponat betreten →</button></div>
+      </div></div>`;
+    track.appendChild(e);
+    const rec={el:e,t,no,room:gi,svg:e.querySelector('.art svg')};exs.push(rec);
+    e.querySelector('.frame').addEventListener('click',()=>open(rec));e.querySelector('.lab button').addEventListener('click',()=>open(rec));
+  });
+});
+track.insertAdjacentHTML('beforeend',`<div class="panel outro" style="--wall:#27241F"><h2>Ausgang</h2><div class="cols"><div><b>Danke für den Besuch</b>Alle Werke laufen in Chrome, Firefox, Safari oder Edge. Kein Server, kein Account, kein Upload.</div><div><b>Weiter</b><a href="/">Aktuelle Startseite</a><br><a href="../">Alle Entwürfe</a><br><a href="https://www.instagram.com/boeffes/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/boeffes" target="_blank" rel="noopener">X</a> · <a href="https://steamcommunity.com/id/boeffes/" target="_blank" rel="noopener">Steam</a></div></div></div>`);
+
+/* ---------- Raumplan unten ---------- */
+const map=$('#map');
+rooms.forEach((r,i)=>{const s=document.createElement('button');s.type='button';s.className='seg';s.innerHTML=`<i></i><span>${String(i+1).padStart(2,'0')} ${esc(r.name)}</span>`;
+  s.addEventListener('click',()=>jumpTo(r.el.offsetLeft));map.appendChild(s);r.seg=s;});
+
+/* ---------- Vertikales Scrollen bewegt die Wand seitlich ---------- */
+const hall=$('#hall');let maxX=0,cur=0;
+function size(){maxX=Math.max(0,track.scrollWidth-innerWidth);hall.style.height=(maxX+innerHeight)+'px';}
+const target=()=>Math.min(maxX,Math.max(0,scrollY-hall.offsetTop));
+function jumpTo(x){scrollTo(0,hall.offsetTop+Math.min(maxX,Math.max(0,x)));}
+function centerOn(rec){jumpTo(rec.el.offsetLeft+rec.el.offsetWidth/2-innerWidth/2);}
+addEventListener('resize',size);size();
+addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))scrollBy(0,e.deltaX);},{passive:true});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let near=null,lastCt=null;
+function frame(){
+  const tg=target();cur+=still?(tg-cur):(tg-cur)*.11;if(Math.abs(tg-cur)<.1)cur=tg;
+  track.style.transform=`translate3d(${-cur}px,0,0)`;
+  let best=1e9;near=null;const mid=innerWidth/2;
+  exs.forEach(r=>{const c=r.el.offsetLeft+r.el.offsetWidth/2-cur,d=(c-mid)/innerWidth;
+    if(c>-innerWidth&&c<innerWidth*2){const lit=Math.max(0,1-Math.abs(d)*1.7);r.el.style.setProperty('--lit',(.18+.82*lit).toFixed(3));
+      if(!still)r.svg.style.transform=`translateX(${(-d*28).toFixed(1)}px)`;}
+    if(Math.abs(c-mid)<best){best=Math.abs(c-mid);near=r;}});
+  if(near&&best>innerWidth*.45)near=null;
+  const ct=near?`Exponat <b>${near.no}</b> / ${String(total).padStart(2,'0')}`:'';if(ct!==lastCt){$('#count').innerHTML=ct;lastCt=ct;}
+  rooms.forEach((r,i)=>{const s=r.el.offsetLeft,e=i+1<rooms.length?rooms[i+1].el.offsetLeft:track.scrollWidth-innerWidth*0.8;
+    const p=Math.max(0,Math.min(1,(cur+mid-s)/(e-s)));r.seg.style.setProperty('--p',(p*100).toFixed(1)+'%');r.seg.classList.toggle('on',p>0&&p<1);});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Tasten ---------- */
+addEventListener('keydown',e=>{
+  if($('#stage').classList.contains('on')){if(e.key==='Escape')close();return;}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();
+    const mid=cur+innerWidth/2,dir=e.key==='ArrowRight'?1:-1;
+    const cand=exs.filter(r=>dir>0?r.el.offsetLeft+r.el.offsetWidth/2>mid+5:r.el.offsetLeft+r.el.offsetWidth/2<mid-5);
+    const r=dir>0?cand[0]:cand[cand.length-1];if(r)centerOn(r);}
+  else if(e.key==='Enter'&&near&&document.activeElement===document.body){open(near);}
+});
+
+/* ---------- Exponat betreten ---------- */
+function open(r){
+  const t=r.t;if(t.external){location.href=t.file;return;}
+  $('#sNo').textContent=`Exponat Nr. ${r.no} · ${t.kicker}`;$('#sName').textContent=nice(t.name);
+  $('#sOpen').href=url(t);$('#frame').src=url(t);$('#stage').classList.add('on');document.body.style.overflow='hidden';
+}
+function close(){$('#stage').classList.remove('on');document.body.style.overflow='';setTimeout(()=>{$('#frame').src='about:blank';},450);}
+$('#back').addEventListener('click',close);
+})();
+</script>
+</body>
+</html>

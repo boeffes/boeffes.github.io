@@ -75,7 +75,7 @@ body{font-family:var(--sans);color:var(--ink);background:#0E1022;user-select:non
 const {CATEGORIES,TOOLS}=window.BF;
 const $=s=>document.querySelector(s);
 const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
-const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+const cap=s=>(s.length<=3||s.includes('→'))?s:s.charAt(0)+s.slice(1).toLowerCase();
 const touch=matchMedia('(pointer:coarse)').matches;
 let z=100,cascade=0;const wins={};
 setTimeout(()=>$('#toast')&&$('#toast').remove(),9000);

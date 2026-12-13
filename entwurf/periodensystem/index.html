@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boeffes Toolbox · Entwurf Periodensystem</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F3F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F3F5;--ink:#16181D;--ink2:#5B606B;--ink3:#8B909A;--line:#D6D9DF;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background-image:linear-gradient(rgba(22,24,29,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,24,29,.035) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:22px 32px 30px;min-height:100vh;display:flex;flex-direction:column}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.top{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.top b{color:var(--ink);font-weight:600}
+.top nav{display:flex;gap:16px}
+.table{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-auto-rows:minmax(clamp(86px,11vh,124px),auto);gap:6px}
+.el{grid-row:var(--r);grid-column:var(--c);appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;display:flex;flex-direction:column;min-width:0;padding:6px 7px 7px;border-radius:6px;border:1.5px solid rgba(22,24,29,.2);background:var(--gc);transition:transform .16s,box-shadow .16s,border-color .16s,opacity .2s}
+.el .z{font-family:var(--mono);font-size:11px;font-weight:500}
+.el .sym{font-weight:700;font-size:clamp(17px,2.2vw,34px);line-height:1;margin-top:auto;letter-spacing:-.01em}
+.el .nm{font-size:10.5px;font-weight:500;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el .ms{font-family:var(--mono);font-size:9px;color:rgba(22,24,29,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el .dot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 1.5px rgba(22,24,29,.35)}
+.el .rad{position:absolute;top:4px;right:6px;font-size:13px;line-height:1}
+.el:hover,.el.sel,.el:focus-visible{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 12px 22px -12px rgba(22,24,29,.5);outline:none;z-index:2}
+.table.filter .el:not(.hl){opacity:.28}
+.title{grid-row:1;grid-column:3/17;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 10px 4px;min-width:0}
+.title h1{margin:0;font-size:clamp(26px,3.1vw,46px);line-height:.95;letter-spacing:-.025em;font-weight:700}
+.title p{margin:6px 0 0;color:var(--ink2);font-size:14px;max-width:62ch}
+.title .key{font-family:var(--mono);font-size:10px;color:var(--ink2);border:1.5px solid var(--ink);border-radius:5px;padding:6px 8px;line-height:1.35;flex:none;background:#fff}
+.title .key b{display:block;font-size:16px;color:var(--ink)}
+.detail{grid-row:2/4;grid-column:3/13;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px;align-items:stretch;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:12px 16px;min-width:0;overflow:hidden}
+.big{width:clamp(124px,10.5vw,160px);min-height:140px;align-self:stretch;border-radius:8px;background:var(--gc);border:2px solid var(--ink);padding:8px 10px;display:flex;flex-direction:column;position:relative}
+.big .z{font-family:var(--mono);font-size:14px;font-weight:600}
+.big .sym{font-size:clamp(54px,5vw,76px);font-weight:700;line-height:.95;margin-top:auto;letter-spacing:-.02em}
+.big .nm{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big .dot{position:absolute;top:10px;right:10px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--ink)}
+.bohr{width:clamp(130px,12vw,176px);height:auto;align-self:center}
+.info{min-width:0;align-self:center}
+.info .meta{font-family:var(--mono);font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.info h2{margin:3px 0 4px;font-size:24px;line-height:1.05;letter-spacing:-.02em}
+.info p{margin:0 0 6px;font-size:13.5px;line-height:1.4;color:#33363D;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info .props{font-family:var(--mono);font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.info .props b{color:var(--ink);font-weight:600}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.go:hover{background:#000}.go kbd{font-family:var(--mono);font-size:11px;opacity:.6}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:13px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:8px;cursor:default}
+.lg i{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(22,24,29,.35);background:var(--gc)}
+.lg span{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.legend .sp{flex:1}
+.legend .note{color:var(--ink2);font-size:12.5px}
+.stage{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);opacity:0;pointer-events:none;transform:scale(.98);transition:opacity .25s,transform .25s}
+.stage.on{opacity:1;pointer-events:auto;transform:none}
+.sbar{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1.5px solid var(--ink);background:#fff}
+.mini{width:40px;height:40px;border-radius:5px;border:1.5px solid var(--ink);background:var(--gc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.sbar .nm{font-weight:700;font-size:18px}.sbar .mt{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.sbar .sp{flex:1}
+.sbar a,.sbar button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:7px 11px;cursor:pointer;text-decoration:none}
+.sbar button{background:var(--ink);color:#fff}
+.stage iframe{flex:1;width:100%;border:0;background:#000}
+@media(max-width:1060px){
+  .table{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  .el{grid-row:auto;grid-column:auto}
+  .title,.detail{grid-column:1/-1;grid-row:auto}
+  .detail{grid-template-columns:auto auto;grid-template-areas:"b o" "i i"}
+  .big{grid-area:b}.bohr{grid-area:o;justify-self:start}.info{grid-area:i}
+  .title{padding:0}.title .key{display:none}
+}
+@media(max-width:560px){.wrap{padding:16px 14px 30px}.top nav{display:none}.sbar a{display:none}.sbar .mt{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>Boeffes Toolbox</b> · Entwurf Periodensystem</span><nav><a href="../">Alle Entwürfe</a><a href="/">Aktuelle Startseite</a></nav></div>
+  <main class="mid">
+  <div class="table" id="table">
+    <div class="title">
+      <div><h1>Periodensystem der Werkzeuge</h1><p id="lede"></p></div>
+      <div class="key"><b>Z</b>Ordnungszahl<br>Symbol · Name<br>Gattung</div>
+    </div>
+    <div class="detail" id="detail">
+      <div class="big" id="big"><span class="dot"></span><span class="z" id="bZ"></span><span class="sym" id="bS"></span><span class="nm" id="bN"></span></div>
+      <svg class="bohr" id="bohr" viewBox="-80 -80 160 160" aria-hidden="true"></svg>
+      <div class="info">
+        <div class="meta" id="iMeta"></div>
+        <h2 id="iName"></h2>
+        <p id="iDesc"></p>
+        <div class="props" id="iProps"></div>
+        <a class="go" id="iGo" href="#">Öffnen <kbd>↵</kbd></a>
+      </div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+  </main>
+</div>
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Tool">
+  <div class="sbar"><span class="mini" id="sSym"></span><div><div class="nm" id="sName"></div><div class="mt" id="sMeta"></div></div><span class="sp"></span><a id="sOpen" target="_blank" rel="noopener">Neuer Tab ↗</a><button id="back" type="button">← Zurück zum Periodensystem</button></div>
+  <iframe id="frame" title="Tool" allow="fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe>
+</div>
+<script src="../tools-data.js"></script>
+<script>
+(function(){
+"use strict";
+const {CATEGORIES,TOOLS}=window.BF;
+const $=s=>document.querySelector(s);
+const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
+const nice=n=>(n.length<=3||n.includes('→'))?n:n.charAt(0)+n.slice(1).toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const order=[];CATEGORIES.forEach(c=>TOOLS.filter(t=>t.cat===c.id).forEach(t=>order.push(t)));
+TOOLS.forEach(t=>{if(!order.includes(t))order.push(t);});
+const GC=['#FFE08A','#FFB8A6','#CBBBFF','#B9E4C8','#A9D8F5'];
+const catOf=t=>{const i=CATEGORIES.findIndex(c=>c.id===t.cat);return i<0?{i:CATEGORIES.length,name:'Weitere'}:{i,name:CATEGORIES[i].name};};
+const gc=t=>GC[catOf(t).i%GC.length];
+
+/* Symbole: feste Vorschläge, sonst automatisch und eindeutig */
+const SYM={bildomat:'Bd',farbpalette:'Fp','aspect-ratio':'Au',pixelschmiede:'Px',formatwerk:'Fw',schnittpult:'Sn',png2mp4:'Pm',gifomat:'Gf',maegli:'Mg',tresor:'Tr',boxenstopp:'Bx',mma:'Mm',reflektomat:'Rf',wirbelwerk:'Wb',epizentrum:'Ez',elementarium:'El',planeten:'Pl',klaviatur:'Kl'};
+const used=new Set();
+function sym(t){
+  if(SYM[t.id]&&!used.has(SYM[t.id])){used.add(SYM[t.id]);return SYM[t.id];}
+  const n=t.name.replace(/[^A-ZÄÖÜ]/g,'')||'X';
+  for(let i=1;i<n.length;i++){const s=n[0]+n[i].toLowerCase();if(!used.has(s)){used.add(s);return s;}}
+  const s=n[0]+used.size;used.add(s);return s;
+}
+/* Position wie im echten Periodensystem: 2 + 8 + 8, danach volle Perioden */
+function pos(z){
+  if(z===1)return[1,1];if(z===2)return[1,18];
+  if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+  if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+  const p=Math.floor((z-19)/18);return[4+p,(z-19)%18+1];
+}
+const els=order.map((t,i)=>({t,z:i+1,s:sym(t)}));
+const table=$('#table');
+els.forEach((e,i)=>{
+  const [r,c]=pos(e.z);const b=document.createElement('button');b.type='button';b.className='el';
+  b.style.cssText=`--r:${r};--c:${c};--gc:${gc(e.t)};--ac:${e.t.accent}`;
+  b.innerHTML=`${e.t.id==='epizentrum'?'<span class="rad" title="leicht radioaktiv">☢</span>':'<span class="dot"></span>'}<span class="z">${e.z}</span><span class="sym">${esc(e.s)}</span><span class="nm">${esc(nice(e.t.name))}</span><span class="ms">${esc(e.t.kicker)}</span>`;
+  b.setAttribute('aria-label',e.t.name+' öffnen');
+  b.addEventListener('mouseenter',()=>select(i));b.addEventListener('focus',()=>select(i));
+  b.addEventListener('click',()=>open(i));
+  e.btn=b;table.appendChild(b);
+});
+const epi=els.find(e=>e.t.id==='epizentrum');
+$('#lede').textContent=`${els.length} Elemente, sortiert nach ihrer Reihenfolge in der Toolbox. Alle stabil, alle laufen lokal in deinem Browser.`+(epi?` Nur Nr. ${epi.z} (${epi.s}) ist leicht radioaktiv.`:'');
+
+/* Legende */
+const lg=$('#legend');
+CATEGORIES.concat(order.some(t=>catOf(t).name==='Weitere')?[{id:'_w',name:'Weitere'}]:[]).forEach((c,ci)=>{
+  const m=els.filter(e=>catOf(e.t).name===c.name);if(!m.length)return;
+  const d=document.createElement('span');d.className='lg';d.style.setProperty('--gc',GC[ci%GC.length]);
+  d.innerHTML=`<i></i>${esc(c.name)} <span>Nr. ${m[0].z}${m.length>1?' bis '+m[m.length-1].z:''}</span>`;
+  d.addEventListener('mouseenter',()=>{table.classList.add('filter');m.forEach(e=>e.btn.classList.add('hl'));});
+  d.addEventListener('mouseleave',()=>{table.classList.remove('filter');els.forEach(e=>e.btn.classList.remove('hl'));});
+  lg.appendChild(d);
+});
+lg.insertAdjacentHTML('beforeend','<span class="sp"></span><span class="note">Fahre über ein Element für Details, klicke zum Öffnen. Pfeiltasten und Enter gehen auch.</span>');
+
+/* Bohrsches Atommodell, Elektronen = Ordnungszahl */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bohr(n,color){
+  const caps=[2,8,8,18,18,32],R=[22,39,55,70];let left=n;
+  let h=`<circle r="10" fill="${color}" stroke="#16181D" stroke-width="1.5"/>`;
+  for(let s=0;s<caps.length&&left>0;s++){
+    const k=Math.min(caps[s],left);left-=k;const r=R[Math.min(s,R.length-1)]+Math.max(0,s-R.length+1)*8;
+    h+=`<circle r="${r}" fill="none" stroke="#B9BEC7" stroke-width="1" stroke-dasharray="2 3"/>`;
+    h+='<g>'+(still?'':`<animateTransform attributeName="transform" type="rotate" from="${s%2?360:0}" to="${s%2?0:360}" dur="${7+s*5}s" repeatCount="indefinite"/>`);
+    for(let e=0;e<k;e++){const a=e/k*Math.PI*2-Math.PI/2;h+=`<circle cx="${(Math.cos(a)*r).toFixed(2)}" cy="${(Math.sin(a)*r).toFixed(2)}" r="3.6" fill="${color}" stroke="#16181D" stroke-width="1.2"/>`;}
+    h+='</g>';
+  }
+  return h;
+}
+let cur=-1;
+function select(i){
+  if(i===cur)return;cur=i;const e=els[i],t=e.t;
+  els.forEach((x,j)=>x.btn.classList.toggle('sel',j===i));
+  const d=$('#detail');d.style.setProperty('--gc',gc(t));d.style.setProperty('--ac',t.accent);
+  $('#bZ').textContent=e.z;$('#bS').textContent=e.s;$('#bN').textContent=nice(t.name);
+  $('#bohr').innerHTML=bohr(e.z,t.accent);
+  $('#iMeta').textContent=`Nr. ${e.z} · Gruppe ${catOf(t).name} · ${t.kicker}`;
+  $('#iName').textContent=nice(t.name);$('#iDesc').textContent=t.desc;
+  $('#iProps').innerHTML='<b>Eigenschaften</b> '+t.chips.map(c=>esc(c.t)).join(' · ');
+  $('#iGo').href=url(t);
+}
+$('#iGo').addEventListener('click',ev=>{ev.preventDefault();open(cur);});
+function open(i){
+  const e=els[i],t=e.t;if(t.external){location.href=t.file;return;}
+  const m=$('#sSym');m.textContent=e.s;m.style.setProperty('--gc',gc(t));
+  $('#sName').textContent=nice(t.name);$('#sMeta').textContent=`Element ${e.z} · ${t.kicker}`;
+  $('#sOpen').href=url(t);$('#frame').src=url(t);$('#stage').classList.add('on');document.body.style.overflow='hidden';
+}
+function close(){$('#stage').classList.remove('on');document.body.style.overflow='';setTimeout(()=>{$('#frame').src='about:blank';},300);els[cur].btn.focus({preventScroll:true});}
+$('#back').addEventListener('click',close);
+addEventListener('keydown',ev=>{
+  if($('#stage').classList.contains('on')){if(ev.key==='Escape')close();return;}
+  if(ev.key==='ArrowRight'||ev.key==='ArrowDown'){ev.preventDefault();select((cur+1)%els.length);els[cur].btn.focus({preventScroll:true});}
+  else if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'){ev.preventDefault();select((cur-1+els.length)%els.length);els[cur].btn.focus({preventScroll:true});}
+  else if(ev.key==='Enter'&&document.activeElement===document.body){open(cur);}
+});
+select(0);
+})();
+</script>
+</body>
+</html>

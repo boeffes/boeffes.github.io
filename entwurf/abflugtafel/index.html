@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boeffes Toolbox · Entwurf Abflugtafel</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0C0E;--board:#131518;--ink:#F3F1EA;--ink2:#8E949B;--yel:#FFD23F;--led:#FF9A1F;--cw:20px;--g:2px;--cg:calc(var(--cw)*.7)}
+*{box-sizing:border-box}html,body{margin:0}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% -10%,#1d2026 0%,var(--bg) 60%);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1640px;margin:0 auto;padding:26px 32px 30px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.brand i{width:20px;height:20px;border-radius:4px;background:var(--yel);display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#111;font-weight:700;font-size:12px;letter-spacing:0}
+.ttl{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.ttl h1{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(54px,8vw,124px);line-height:.8;text-transform:uppercase}
+.sub{--cw:17px;display:flex;gap:var(--g);padding-bottom:4px}
+.clockbox{text-align:right}
+.clockbox .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.clock{--cw:clamp(18px,2.2vw,32px);display:flex;gap:var(--g);justify-content:flex-end}
+.board{position:relative;background:var(--board);border-radius:14px;padding:16px 18px 8px;box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.06),0 40px 90px -40px #000}
+.screw{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#6a7078,#16181b 70%)}
+.screw.a{top:6px;left:6px}.screw.b{top:6px;right:6px}.screw.c{bottom:6px;left:6px}.screw.d{bottom:6px;right:6px}
+.thead,.row{display:flex;align-items:center;gap:var(--cg);padding-left:14px}
+.thead{color:var(--ink2);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid #000;white-space:nowrap}
+.thead span{overflow:hidden;text-overflow:ellipsis}
+.row{position:relative;padding-top:4px;padding-bottom:4px;border-bottom:1px solid #08090b;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;border-radius:2px;background:var(--yel);opacity:0;transition:opacity .15s}
+.row.sel{background:rgba(255,255,255,.035)}.row.sel::before{opacity:1}
+.col{display:flex;gap:var(--g);flex:none}
+.f{width:var(--cw);height:calc(var(--cw)*1.42);display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:calc(var(--cw)*1.1);line-height:1;color:var(--ink);background:linear-gradient(#22262b 0 49%,#0b0c0e 49% 51%,#1b1e22 51%);border-radius:3px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.04);transform-origin:50% 50%}
+.f.y{color:var(--yel)}.f.h{color:var(--c)}
+.f.fa{animation:flipA .09s linear}.f.fb{animation:flipB .09s linear}
+@keyframes flipA{50%{transform:scaleY(.12)}}@keyframes flipB{50%{transform:scaleY(.12)}}
+.badge{width:calc(var(--cw)*2.4);height:calc(var(--cw)*1.42);border-radius:4px;background:var(--c);color:#111;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:calc(var(--cw)*.95);display:flex;align-items:center;justify-content:center;flex:none}
+.board:not(.s-time) .c-time,.board:not(.s-badge) .c-badge,.board:not(.s-via) .c-via,.board:not(.s-gleis) .c-gleis,.board:not(.s-hint) .c-hint{display:none}
+.ticker{position:relative;margin-top:16px;background:#0a0908;border-radius:8px;overflow:hidden;height:46px;display:flex;align-items:center;box-shadow:inset 0 0 0 1px #000}
+.tk{font-family:"VT323",monospace;font-size:34px;color:var(--led);text-shadow:0 0 8px rgba(255,154,31,.9);white-space:nowrap;padding-left:100%;animation:tick 48s linear infinite}
+.ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 1.1px,#0a0908 1.7px) 0 0/4px 4px}
+@keyframes tick{to{transform:translateX(-100%)}}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;color:var(--ink2);font-size:13px}
+.foot kbd{font:inherit;color:var(--ink);border:1px solid #2b2f35;border-radius:4px;padding:1px 6px;margin-right:4px}
+.foot .k{display:flex;gap:16px;flex-wrap:wrap}
+.stage{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.stage.on{transform:none}
+.sbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--board);border-bottom:1px solid #000}
+.sbar .badge{--cw:16px}
+.sname{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;color:var(--yel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .sp{flex:1}
+.sbar a,.sbar button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#22262b;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.sbar button{background:var(--yel);color:#111}
+.stage iframe{flex:1;width:100%;border:0;background:#000}
+@media(max-width:700px){.wrap{padding:18px 10px 24px}.board{padding:12px 10px 6px}.thead{font-size:10px}.sub{display:none}.foot .k{display:none}.sbar a{display:none}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none;padding-left:16px}.f.fa,.f.fb{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="brand"><i>B</i>Boeffes Toolbox · Entwurf Abflugtafel</div>
+      <div class="ttl"><h1>Abfahrt</h1><div class="sub" id="sub"></div></div>
+    </div>
+    <div class="clockbox"><div class="lbl">Uhrzeit · Heure · Ora</div><div class="clock" id="clock"></div></div>
+  </div>
+  <div class="board" id="board">
+    <span class="screw a"></span><span class="screw b"></span><span class="screw c"></span><span class="screw d"></span>
+    <div class="thead" id="thead"></div>
+    <div id="rows"></div>
+  </div>
+  <div class="ticker"><div class="tk">Alle Verbindungen fahren lokal in deinem Browser &nbsp;+++&nbsp; Kein Upload, kein Account, kein Server &nbsp;+++&nbsp; Mit Esc kommst du jederzeit zurück zur Tafel &nbsp;+++&nbsp; Bitte zurücktreten, das nächste Tool fährt ein &nbsp;+++&nbsp; Ankunft und Abfahrt ohne Verspätung &nbsp;+++</div></div>
+  <div class="foot"><div class="k"><span><kbd>↑↓</kbd>wählen</span><span><kbd>↵</kbd>einsteigen</span><span><kbd>esc</kbd>zurück</span></div><div><a href="../">Alle Entwürfe</a> · <a href="/">Aktuelle Startseite</a></div></div>
+</div>
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Tool">
+  <div class="sbar"><span class="badge" id="sBadge"></span><span class="sname" id="sName"></span><span class="sp"></span><a id="sOpen" target="_blank" rel="noopener">Neuer Tab ↗</a><button id="back" type="button">← Zurück zur Tafel</button></div>
+  <iframe id="frame" title="Tool" allow="fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe>
+</div>
+<script src="../tools-data.js"></script>
+<script>
+(function(){
+"use strict";
+const {CATEGORIES,TOOLS}=window.BF;
+const $=s=>document.querySelector(s);
+const url=t=>t.file.startsWith('/')?t.file:'../../'+t.file;
+const order=[];CATEGORIES.forEach(c=>TOOLS.filter(t=>t.cat===c.id).forEach(t=>order.push(t)));
+TOOLS.forEach(t=>{if(!order.includes(t))order.push(t);});
+const catNo=t=>{const i=CATEGORIES.findIndex(c=>c.id===t.cat);return i<0?CATEGORIES.length+1:i+1;};
+
+/* ---------- Fallblatt-Mechanik ---------- */
+const CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ0123456789:./-·';
+const active=new Set();
+function cells(col,n,cls){const a=[];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='f fa'+(cls?' '+cls:'');s.textContent=' ';col.appendChild(s);a.push({el:s,cur:' ',tgt:' ',n:0,w:0});}return a;}
+function put(arr,text,o){o=o||{};
+  const t=String(text||'').toUpperCase().padEnd(arr.length,' ').slice(0,arr.length);
+  arr.forEach((c,i)=>{const ch=t[i];if(c.tgt===ch&&c.cur===ch)return;c.tgt=ch;
+    c.n=o.fast?1+Math.floor(Math.random()*3):5+Math.floor(Math.random()*14);
+    c.w=(o.delay||0)+Math.floor(i*.6)+(o.fast?0:Math.floor(Math.random()*3));active.add(c);});
+}
+function next(ch){const i=CH.indexOf(ch);return CH[(i<0?0:i+1)%CH.length];}
+setInterval(()=>{
+  for(const c of active){
+    if(c.w>0){c.w--;continue;}
+    if(c.cur===c.tgt){active.delete(c);continue;}
+    c.cur=c.n>0?next(c.cur):c.tgt;c.n--;
+    c.el.textContent=c.cur;c.el.classList.toggle('fa');c.el.classList.toggle('fb');
+    if(c.cur===c.tgt)active.delete(c);
+  }
+},42);
+
+/* ---------- Tafel aufbauen ---------- */
+const N={time:5,name:17,via:16,gleis:2,hint:17};
+const w=n=>`calc(var(--cw)*${n} + var(--g)*${n-1})`;
+const thead=$('#thead');
+[['time','Zeit'],['badge','Linie'],['name','Ziel · Destination'],['via','Via'],['gleis','Gleis'],['hint','Hinweis · Remarque']].forEach(([k,l])=>{
+  const s=document.createElement('span');s.className='col c-'+k;s.textContent=l;s.style.width=k==='badge'?'calc(var(--cw)*2.4)':w(N[k]);thead.appendChild(s);});
+const rows=order.map((t,i)=>{
+  const r=document.createElement('div');r.className='row';r.style.setProperty('--c',t.accent);r.dataset.i=i;r.setAttribute('role','button');r.setAttribute('aria-label',t.name+' öffnen');
+  const mk=k=>{const c=document.createElement('div');c.className='col c-'+k;r.appendChild(c);return c;};
+  const time=cells(mk('time'),N.time);
+  mk('badge').innerHTML=`<span class="badge">${String(i+1).padStart(2,'0')}</span>`;
+  const name=cells(mk('name'),N.name,'y'),via=cells(mk('via'),N.via),gleis=cells(mk('gleis'),N.gleis),hint=cells(mk('hint'),N.hint,'h');
+  $('#rows').appendChild(r);
+  return {t,el:r,time,name,via,gleis,hint};
+});
+const flag=t=>(t.chips.find(c=>c.f)||{}).t||'';
+function fill(r,i,delay){
+  put(r.name,r.t.name,{delay});put(r.via,r.t.kicker,{delay:delay+2});
+  put(r.gleis,String(catNo(r.t)).padStart(2,' '),{delay:delay+4});put(r.hint,flag(r.t),{delay:delay+5});
+}
+let lastMin=-1;
+function times(fast){
+  const now=new Date();now.setSeconds(0,0);const base=now.getTime()+2*60000;
+  rows.forEach((r,i)=>{const d=new Date(base+i*3*60000);
+    put(r.time,String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),{fast,delay:fast?0:i*2});});
+}
+
+/* ---------- Spalten je nach Breite ---------- */
+const CONF=[['time','badge','via','gleis','hint'],['time','badge','via','gleis'],['time','badge','gleis'],['time','badge'],['badge'],[]];
+function fit(){
+  const b=$('#board');const W=b.clientWidth-parseFloat(getComputedStyle(b).paddingLeft)*2-18;
+  for(const cf of CONF){
+    let cellsN=N.name,cols=1,extra=0;
+    cf.forEach(k=>{cols++;if(k==='badge')extra+=2.4;else cellsN+=N[k];});
+    const cw=(W-cellsN*2)/(cellsN+extra+(cols-1)*.7);
+    if(cw>=14.5||!cf.length){
+      b.className='board '+cf.map(k=>'s-'+k).join(' ');
+      document.documentElement.style.setProperty('--cw',Math.min(26,Math.floor(cw*10)/10)+'px');return;}
+  }
+}
+addEventListener('resize',fit);fit();
+
+/* ---------- Kopf: Uhr und Sprachen ---------- */
+const clock=cells($('#clock'),8);
+function tickClock(){const d=new Date();const s=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');put(clock,s,{fast:true});
+  if(d.getMinutes()!==lastMin){const first=lastMin<0;lastMin=d.getMinutes();if(!first&&!boarding)times(true);}}
+const sub=cells($('#sub'),9);const words=['DÉPART','PARTENZA','DEPARTURE'];let wi=0;
+setInterval(()=>{put(sub,words[wi++%words.length]);},3600);put(sub,words[wi++]);
+
+/* ---------- Auswahl und Einsteigen ---------- */
+let sel=0,boarding=false,openRow=null;
+function setSel(i){sel=(i+rows.length)%rows.length;rows.forEach((r,j)=>r.el.classList.toggle('sel',j===sel));}
+function depart(i){
+  if(boarding)return;const r=rows[i];setSel(i);boarding=true;
+  put(r.time,'JETZT',{fast:true});put(r.hint,r.t.external?'UMSTEIGEN':'EINSTEIGEN',{fast:true});
+  setTimeout(()=>{
+    if(r.t.external){location.href=r.t.file;return;}
+    openRow=r;$('#sBadge').textContent=String(i+1).padStart(2,'0');$('#sBadge').style.background=r.t.accent;
+    $('#sName').textContent=r.t.name+' · Gleis '+catNo(r.t);$('#sOpen').href=url(r.t);$('#frame').src=url(r.t);
+    $('#stage').classList.add('on');document.body.style.overflow='hidden';
+  },900);
+}
+function back(){
+  $('#stage').classList.remove('on');document.body.style.overflow='';
+  setTimeout(()=>{$('#frame').src='about:blank';},500);
+  if(openRow){put(openRow.hint,flag(openRow.t),{fast:true});openRow=null;}
+  boarding=false;times(true);
+}
+rows.forEach((r,i)=>{r.el.addEventListener('mouseenter',()=>setSel(i));r.el.addEventListener('click',()=>depart(i));});
+$('#back').addEventListener('click',back);
+addEventListener('keydown',e=>{
+  if($('#stage').classList.contains('on')){if(e.key==='Escape')back();return;}
+  if(e.key==='ArrowDown'){e.preventDefault();setSel(sel+1);rows[sel].el.scrollIntoView({block:'nearest'});}
+  else if(e.key==='ArrowUp'){e.preventDefault();setSel(sel-1);rows[sel].el.scrollIntoView({block:'nearest'});}
+  else if(e.key==='Enter'){depart(sel);}
+});
+
+/* ---------- Start ---------- */
+rows.forEach((r,i)=>fill(r,i,i*2));times(false);setSel(0);
+tickClock();setInterval(tickClock,1000);
+})();
+</script>
+</body>
+</html>
